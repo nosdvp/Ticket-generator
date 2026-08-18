@@ -49,4 +49,71 @@
   height: auto;
   padding: 0px 100px;
   box-sizing: border-box;
+}
+.TBWrapper__content_name, .TBWrapper__content_email, .TBWrapper__content_gitHubUserName {
+  width: 100%;
+  height: auto;
+  padding: 5px 0px;
+  margin-bottom: 10px;
+}
+.TBWrapper__content_name_text, .TBWrapper__content_email_text, .TBWrapper__content_gitHubUserName_text {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.TBWrapper__content_name_text_correct, .TBWrapper__content_email_text_correct, .TBWrapper__content_gitHubUserName_text_correct {
+  color: silver;
+  font-size: 17px;
+}
+.TBWrapper__content_name_text_incorrect, .TBWrapper__content_email_text_incorrect, .TBWrapper__content_gitHubUserName_text_incorrect {
+  color: rgb(255, 104, 104);
+  font-size: 17px;
+}
+.TBWrapper__content_name_inputCorrect, .TBWrapper__content_name_inputIncorrect, .TBWrapper__content_email_inputCorrect, .TBWrapper__content_email_inputIncorrect, .TBWrapper__content_gitHubUserName_inputCorrect, .TBWrapper__content_gitHubUserName_inputIncorrect {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  outline: none;
+  border: 1px solid silver;
+  background-color: rgba(235, 235, 235, 0.13);
+  font-size: 16px;
+  color: silver;
+  padding: 5px 10px;
+  box-sizing: border-box;
+}
+.TBWrapper__content_name_inputIncorrect, .TBWrapper__content_email_inputIncorrect, .TBWrapper__content_gitHubUserName_inputIncorrect {
+  border: 1px solid rgb(255, 104, 104);
+  background-color: rgba(255, 104, 104, 0.114);
+}
+.TBWrapper__content_btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s;
+  background-color: #f67464;
+  border: none;
+  outline: none;
+  margin-top: 20px;
+}
+.TBWrapper__content_btn p {
+  width: 100%;
+  height: 100%;
+  color: #2a144d;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+.TBWrapper__content_btn:hover {
+  transform: scale(1.05);
+  transition: all 0.1s;
+}
+.TBWrapper__content_btn:active {
+  transform: scale(0.95);
+  transition: all 0.1s;
 }/*# sourceMappingURL=TicketBlock.css.map */
