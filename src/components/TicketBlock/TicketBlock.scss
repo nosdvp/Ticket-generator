@@ -1,0 +1,52 @@
+.TBWrapper{
+    width: auto;
+    height: 500px;
+    z-index: 200;
+    margin: 0 auto;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translate(-50%);
+    padding: 20px;
+    box-sizing: border-box;
+    &__titleImg{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        height: 50px;
+        color: white;
+        font-size: 23px;
+        font-weight: bold;
+        p{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        img{
+            width: 30px;
+            height: 30px;
+        }
+    }
+    &__titleText{
+        margin-top: 30px;
+        font-size: 35px;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        word-spacing: 15px;
+    }
+    &__subTitle{
+        width: 100%;
+        text-align: center;
+        color: silver;
+        margin-top: 20px;
+    }
+    &__content{
+        width: 100%;
+        height: auto;
+        padding: 0px 100px;
+        box-sizing: border-box;
+    }
+}

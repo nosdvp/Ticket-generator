@@ -1,38 +1,55 @@
-.App {
-  text-align: center;
+*{
+  padding: 0;
+  margin: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.wrapper{
+  width: 100%;
+  height: 100vh;
+  background-image: url('./images/background-desktop.png');
+  overflow: hidden;
+  position: relative;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.line{
+  background-image: url('./images/pattern-lines.svg');
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.circle{
+  width: 1500px;
+  height: 1500px;
+  border-radius: 50%;
+  border: 250px solid #2e016d;
+  filter: blur(70px);
+  position: absolute;
+  top: -800px;
+  right: 50px;
 }
 
-.App-link {
-  color: #61dafb;
+.halfCircleBottom{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-image: url('./images/pattern-squiggly-line-bottom-desktop.svg');
+  width: 700px;
+  height: 350px;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.halfCircleTop{
+  position: absolute;
+  top: 50px;
+  right: 0px;
+  background-image: url('./images/pattern-squiggly-line-top.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 400px;
+  height: 250px;
+  z-index: 20;
 }
