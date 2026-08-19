@@ -1,10 +1,15 @@
 import './TicketBlock.css';
 import titleImg from '../../images/logo-mark.svg'
 import { useState } from 'react';
+import inform from '../../images/icon-info.svg'
+import iconDownload from '../../images/icon-upload.svg'
+import ticket from '../../images/pattern-ticket.svg'
 
 function TicketBlock() {
 
     const [stepTicket, setStepTicket] = useState('Enter data')
+
+    const [titleDownload, setTitleDownload] = useState('Unpload Avatar')
 
     const [titleName, setTitleName] = useState('Full Name')
     const [name, setName] = useState('')
@@ -42,6 +47,10 @@ function TicketBlock() {
         }else{
             setTitleUserName('GitHub Username')
         }
+
+        if(name !== '' && email !== '' && userName !== ''){
+            setStepTicket('Print ticket')
+        }
     }
 
   return (
@@ -60,57 +69,81 @@ function TicketBlock() {
                     Secure your spot at next year's biggest coding conference 
                 </div>
                 <div className='TBWrapper__content'>
-                    <div className='TBWrapper__content_download'>
-                        {/*загрузка аватара*/ }
-                    </div>
-
-                    <div className='TBWrapper__content_name'>
-                        <div className='TBWrapper__content_name_text'>
-                            <p className={titleName === 'Full Name' ? 'TBWrapper__content_name_text_correct' : 'TBWrapper__content_name_text_incorrect'}>{titleName}</p>
+                    <div className='TBWrapper__content_position'>
+                        <div className='TBWrapper__content_position_download'>
+                            <p className='TBWrapper__content_position_download_title'>{titleDownload}</p>
+                            <div className='TBWrapper__content_position_download_download'>
+                                <div className='TBWrapper__content_position_download_download_boxForIMG'>
+                                    <img src={iconDownload}></img>
+                                </div>
+                                <p>Drag ad drop or click to upload</p>
+                            </div>
+                            <div className='TBWrapper__content_position_download_subtitle'>
+                                <img src={inform}/>
+                                <p>Upload your photo (JPG or PNG, max size: 500KB)</p>
+                            </div>
                         </div>
-                        <input
-                            className={titleName === 'Full Name' ? 'TBWrapper__content_name_inputCorrect' : 'TBWrapper__content_name_inputIncorrect'}
-                            type='text'
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            placeholder='John Boldman'
-                        />
                     </div>
 
-                    <div className='TBWrapper__content_email'>
-                        <div className='TBWrapper__content_email_text'>
-                            <p className={titleEmail === 'Email Address' ? 'TBWrapper__content_email_text_correct' : 'TBWrapper__content_email_text_incorrect'}>{titleEmail}</p>
+                    <div>
+                        <div className='TBWrapper__content_name'>
+                            <div className='TBWrapper__content_name_text'>
+                                <p className={titleName === 'Full Name' ? 'TBWrapper__content_name_text_correct' : 'TBWrapper__content_name_text_incorrect'}>{titleName}</p>
+                            </div>
+                            <input
+                                className={titleName === 'Full Name' ? 'TBWrapper__content_name_inputCorrect' : 'TBWrapper__content_name_inputIncorrect'}
+                                type='text'
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                placeholder='John Boldman'
+                            />
                         </div>
-                        <input
-                            className={titleEmail === 'Email Address' ? 'TBWrapper__content_email_inputCorrect' : 'TBWrapper__content_email_inputIncorrect'}
-                            type='text'
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder='example@gmail.com'
-                        />
-                    </div>
 
-                    <div className='TBWrapper__content_gitHubUserName'>
-                        <div className='TBWrapper__content_gitHubUserName_text'>
-                            <p className={titleUserName === 'GitHub Username' ? 'TBWrapper__content_gitHubUserName_text_correct' : 'TBWrapper__content_gitHubUserName_text_incorrect'}>{titleUserName}</p>
+                        <div className='TBWrapper__content_email'>
+                            <div className='TBWrapper__content_email_text'>
+                                <p className={titleEmail === 'Email Address' ? 'TBWrapper__content_email_text_correct' : 'TBWrapper__content_email_text_incorrect'}>{titleEmail}</p>
+                            </div>
+                            <input
+                                className={titleEmail === 'Email Address' ? 'TBWrapper__content_email_inputCorrect' : 'TBWrapper__content_email_inputIncorrect'}
+                                type='text'
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder='example@gmail.com'
+                            />
                         </div>
-                        <input
-                            className={titleUserName === 'GitHub Username' ? 'TBWrapper__content_gitHubUserName_inputCorrect' : 'TBWrapper__content_gitHubUserName_inputIncorrect'}
-                            type='text'
-                            value={userName}
-                            onChange={(e) => setUserName(e.target.value)}
-                            placeholder='@yourusername'
-                        />
+
+                        <div className='TBWrapper__content_gitHubUserName'>
+                            <div className='TBWrapper__content_gitHubUserName_text'>
+                                <p className={titleUserName === 'GitHub Username' ? 'TBWrapper__content_gitHubUserName_text_correct' : 'TBWrapper__content_gitHubUserName_text_incorrect'}>{titleUserName}</p>
+                            </div>
+                            <input
+                                className={titleUserName === 'GitHub Username' ? 'TBWrapper__content_gitHubUserName_inputCorrect' : 'TBWrapper__content_gitHubUserName_inputIncorrect'}
+                                type='text'
+                                value={userName}
+                                onChange={(e) => setUserName(e.target.value)}
+                                placeholder='@yourusername'
+                            />
+                        </div>
                     </div>
 
-                    <button className='TBWrapper__content_btn' onClick={generateTicket}>
+                    
+                </div>
+                <div className='TBWrapper__boxbtn'>
+                    <button className='TBWrapper__boxbtn_btn' onClick={generateTicket}>
                         <p>Generate My Ticket</p>
                     </button>
                 </div>
             </>
         ) : stepTicket === 'Print ticket' ? (
             <>
-            
+                <h1 className='TBWrapper__titelFirstSTR'>Congrats, <span>{name}</span>!</h1>
+                <h1 className='TBWrapper__titelSecondSTR'>Your ticket is ready.</h1>
+
+                <p>We've emailed your ticket to</p>
+                <p><span>{email}</span> and will send updates in</p>
+                <p>the run up to the event.</p>
+
+                
             </>
         ) : null}
     </div>
