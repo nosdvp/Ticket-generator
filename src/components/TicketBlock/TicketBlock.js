@@ -3,13 +3,15 @@ import titleImg from '../../images/logo-mark.svg'
 import { useState } from 'react';
 import inform from '../../images/icon-info.svg'
 import iconDownload from '../../images/icon-upload.svg'
-import ticket from '../../images/pattern-ticket.svg'
+import ticket from '../../images/pattern-ticket.svg';
 
 function TicketBlock() {
 
     const [stepTicket, setStepTicket] = useState('Enter data')
 
     const [titleDownload, setTitleDownload] = useState('Unpload Avatar')
+
+    const [avatar, setAvatar] = useState(null)
 
     const [titleName, setTitleName] = useState('Full Name')
     const [name, setName] = useState('')
@@ -19,6 +21,8 @@ function TicketBlock() {
 
     const [titleUserName, setTitleUserName] = useState('GitHub Username')
     const [userName, setUserName] = useState('')
+
+    const [ticketNumber, setTicketNumber] = useState('') 
 
     const testEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     
@@ -51,7 +55,25 @@ function TicketBlock() {
         if(name !== '' && email !== '' && userName !== ''){
             setStepTicket('Print ticket')
         }
+
+        let numbers = '1234567890'
+        let length = 5
+        let getCount = ''
+        for(let i = 0; i < length; i++){
+            let getNumber = Math.floor(Math.random() * numbers.length)
+            getCount += numbers[getNumber]
+        }
+        setTicketNumber(getCount)
     }
+
+    const avatarUpload = (e) => {
+        const file = e.target.files[0];
+        if(file){
+            const reader = new FileReader();
+            reader.onload = (e) => setAvatar(e.target.result);
+            reader.readAsDataURL(file);
+        }
+    };
 
   return (
     <div className="TBWrapper">
@@ -72,12 +94,17 @@ function TicketBlock() {
                     <div className='TBWrapper__content_position'>
                         <div className='TBWrapper__content_position_download'>
                             <p className='TBWrapper__content_position_download_title'>{titleDownload}</p>
-                            <div className='TBWrapper__content_position_download_download'>
+                            <label className='TBWrapper__content_position_download_download'>
+                                <input
+                                    type="file"
+                                    accept="image/png, image/jpeg"
+                                    onChange={avatarUpload}
+                                />
                                 <div className='TBWrapper__content_position_download_download_boxForIMG'>
                                     <img src={iconDownload}></img>
                                 </div>
-                                <p>Drag ad drop or click to upload</p>
-                            </div>
+                                {avatar === null ? <p>Drag ad drop or click to upload</p> : <p>Avatar success dowload</p>}
+                            </label>
                             <div className='TBWrapper__content_position_download_subtitle'>
                                 <img src={inform}/>
                                 <p>Upload your photo (JPG or PNG, max size: 500KB)</p>
@@ -143,7 +170,31 @@ function TicketBlock() {
                 <p><span>{email}</span> and will send updates in</p>
                 <p>the run up to the event.</p>
 
-                
+                <div className="TBWrapper__ticketBlock">
+                        <img src={ticket} alt="ticket" className="ticket-background" />
+                        <div className='TBWrapper__ticketBlock_left'>
+                            <div className="ticket-header">
+                                <img src={titleImg} alt="logo" />
+                                <span>Coding Conf</span>
+                            </div>
+                            <div className="ticket-date">
+                                <p>Jan 31, 2027 / Austin, TX</p>
+                            </div>
+                            <div className="ticket-user">
+                                <div className="ticket-avatar">
+                                    <img src={avatar}></img>
+                                </div>
+                                <div className="ticket-user-info">
+                                    <h3>{name}</h3>
+                                    <p>@{userName}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className='TBWrapper__ticketBlock_right'>
+                            <p>#{ticketNumber}</p>
+                        </div>
+                    </div>
             </>
         ) : null}
     </div>
